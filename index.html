@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="km" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>LUN CHANLEAK.COM | លួន ច័ន្ទល័ក្ខណ៍</title>
+
+    <!-- Cross-Platform Web App / PWA Meta Tags (iOS, Android, Windows, macOS) -->
+    <meta name="theme-color" content="#0f1115">
+    <meta name="msapplication-TileColor" content="#0f1115">
+    <meta name="msapplication-navbutton-color" content="#0f1115">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Lun Chanleak">
+    <meta name="description" content="Official Portfolio of Lun Chanleak (លួន ច័ន្ទល័ក្ខណ៍) — Digital Content Creator, Songwriter & Khmer Heritage Researcher.">
+    <link rel="apple-touch-icon" href="https://placehold.co/180x180/0f1115/d4af37?text=LC">
+    <link rel="icon" type="image/png" href="https://placehold.co/192x192/0f1115/d4af37?text=LC">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Kantumruy Pro (Khmer), Playfair Display (Editorial Serif), Inter (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0f1115',
+                        charcoal: '#161920',
+                        gold: {
+                            DEFAULT: '#d4af37',
+                            light: '#f3d982',
+                            dark: '#aa8922'
+                        },
+                        offwhite: '#f4f4f5'
+                    },
+                    fontFamily: {
+                        khmer: ['"Kantumruy Pro"', '"Inter"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', '"Kantumruy Pro"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles for Glassmorphism, Animations & Subtle Khmer Motif -->
+    <style>
+        body {
+            background-color: #0f1115;
+            color: #f4f4f5;
+            font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+
+        /* Better touch targets and crisp rendering across Windows/iOS/Android */
+        html {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        button, a {
+            touch-action: manipulation;
+        }
+
+        /* Subtle Ambient Gold Glows */
+        .ambient-glow-1 {
+            position: fixed;
+            top: -15%;
+            left: -10%;
+            width: 55vw;
+            height: 55vw;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(15, 17, 21, 0) 65%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ambient-glow-2 {
+            position: fixed;
+            bottom: -15%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.06) 0%, rgba(15, 17, 21, 0) 65%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(212, 175, 55, 0.35);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.08);
+        }
+
+        /* Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #f3d982 0%, #d4af37 50%, #b58f24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Subtle Angkorian Diamond Divider */
+        .khmer-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .khmer-divider::before,
+        .khmer-divider::after {
+            content: '';
+            height: 1px;
+            width: 48px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.6), transparent);
+        }
+
+        /* Polished Navbar Scrolled State */
+        header.scrolled {
+            background: rgba(15, 17, 21, 0.94);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+            border-bottom-color: rgba(212, 175, 55, 0.18);
+        }
+
+        /* Active Nav Link */
+        nav a.active-link {
+            color: #d4af37;
+            position: relative;
+        }
+        nav a.active-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+
+        /* Toast Animation */
+        #toast {
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Lightbox Animation */
+        #lightbox {
+            transition: opacity 0.3s ease;
+        }
+        #lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #lightbox img {
+            transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        #lightbox.active img {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-gold-light">
+
+    <!-- Ambient Background Glows -->
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-obsidian/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-lg border border-gold/40 bg-gold/10 flex items-center justify-center group-hover:bg-gold/20 transition">
+                    <span class="font-serif font-bold text-gold text-lg">L</span>
+                </div>
+                <span class="font-serif font-semibold tracking-wider text-sm sm:text-base text-offwhite group-hover:text-gold transition">
+                    LUN CHANLEAK<span class="text-gold">.COM</span>
+                </span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-offwhite/80">
+                <a href="#home" class="hover:text-gold transition" data-km="ទំព័រដើម" data-en="Home">ទំព័រដើម</a>
+                <a href="#social" class="hover:text-gold transition" data-km="បណ្តាញសង្គម" data-en="Social">បណ្តាញសង្គម</a>
+                <a href="#about" class="hover:text-gold transition" data-km="អំពីខ្ញុំ" data-en="About">អំពីខ្ញុំ</a>
+                <a href="#pillars" class="hover:text-gold transition" data-km="ស្នាដៃ" data-en="Work">ស្នាដៃ</a>
+                <a href="#gallery" class="hover:text-gold transition" data-km="រូបភាព" data-en="Gallery">រូបភាព</a>
+                <a href="#contact" class="hover:text-gold transition" data-km="ទំនាក់ទំនង" data-en="Contact">ទំនាក់ទំនង</a>
+            </nav>
+
+            <!-- Language Toggle & Mobile Menu Button -->
+            <div class="flex items-center gap-3">
+                <button id="installAppBtn" onclick="installPWA()" class="hidden px-3 py-1.5 rounded-full text-xs font-semibold bg-gold/20 border border-gold/50 text-gold-light hover:bg-gold hover:text-obsidian transition items-center gap-1.5">
+                    <i class="fa-solid fa-download text-[11px]"></i>
+                    <span data-km="ដំឡើង App" data-en="Install App">ដំឡើង App</span>
+                </button>
+                <button id="langToggle" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-full text-xs font-medium border border-gold/40 text-gold hover:bg-gold hover:text-obsidian transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-globe text-[11px]"></i>
+                    <span id="langLabel">EN</span>
+                </button>
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-lg border border-white/10 flex items-center justify-center text-offwhite hover:text-gold hover:border-gold/40 transition" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-charcoal/95 backdrop-blur-xl border-b border-white/10 px-6 py-5 space-y-4">
+            <a href="#home" onclick="closeMobileMenu()" class="block text-base text-offwhite/90 hover:text-gold transition" data-km="ទំព័រដើម" data-en="Home">ទំព័រដើម</a>
+            <a href="#social" onclick="closeMobileMenu()" class="block text-base text-offwhite/90 hover:text-gold transition" data-km="បណ្តាញសង្គម" data-en="Social">បណ្តាញសង្គម</a>
+            <a href="#about" onclick="closeMobileMenu()" class="block text-base text-offwhite/90 hover:text-gold transition" data-km="អំពីខ្ញុំ" data-en="About">អំពីខ្ញុំ</a>
+            <a href="#pillars" onclick="closeMobileMenu()" class="block text-base text-offwhite/90 hover:text-gold transition" data-km="ស្នាដៃ" data-en="Work">ស្នាដៃ</a>
+            <a href="#gallery" onclick="closeMobileMenu()" class="block text-base text-offwhite/90 hover:text-gold transition" data-km="រូបភាព" data-en="Gallery">រូបភាព</a>
+            <a href="#contact" onclick="closeMobileMenu()" class="block text-base text-offwhite/90 hover:text-gold transition" data-km="ទំនាក់ទំនង" data-en="Contact">ទំនាក់ទំនង</a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+
+        <!-- 1. Hero Section with Full-Bleed Angkor Wat Golden Hour Background -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center pt-28 pb-16 px-5 sm:px-8 overflow-hidden">
+            <!-- Full-Bleed Atmospheric Background Image -->
+            <div class="absolute inset-0 z-0 bg-obsidian">
+                <img src="https://images.unsplash.com/photo-1540611025311-01df3cef54b5?auto=format&fit=crop&w=1920&q=85" 
+                     alt="Angkor Wat Cambodia at golden hour sunset" 
+                     onerror="this.src='https://placehold.co/1920x1080/0f1115/d4af37?text=LUN+CHANLEAK.COM'"
+                     class="w-full h-full object-cover object-center scale-105 opacity-45">
+                <!-- Dark Gradient Overlays for Editorial Contrast -->
+                <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/55 to-obsidian"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-obsidian/60 via-transparent to-obsidian/60"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <!-- Subtitle Tag -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-obsidian/50 backdrop-blur-md text-gold-light text-xs sm:text-sm font-medium mb-8">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                    <span data-km="សូមស្វាគមន៍មកកាន់គេហទំព័រផ្លូវការ" data-en="Welcome to the Official Portfolio">សូមស្វាគមន៍មកកាន់គេហទំព័រផ្លូវការ</span>
+                </div>
+
+                <!-- Main Brand Heading -->
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-offwhite mb-4">
+                    LUN CHANLEAK<span class="text-gold-gradient">.COM</span>
+                </h1>
+
+                <!-- Khmer Name -->
+                <h2 class="text-2xl sm:text-3xl font-semibold text-gold-light/95 mb-6" data-km="លួន ច័ន្ទល័ក្ខណ៍" data-en="Lun Chanleak">
+                    លួន ច័ន្ទល័ក្ខណ៍
+                </h2>
+
+                <!-- Decorative Divider -->
+                <div class="khmer-divider mb-6">
+                    <span class="text-gold text-xs rotate-45 inline-block"><i class="fa-solid fa-diamond"></i></span>
+                </div>
+
+                <!-- Hero Description -->
+                <p class="max-w-2xl mx-auto text-base sm:text-lg text-offwhite/75 leading-relaxed mb-10" 
+                   data-km="អ្នកបង្កើតមាតិកាឌីជីថល អ្នកនិពន្ធទំនុកចម្រៀង និងជាអ្នកស្រាវជ្រាវវប្បធម៌ ប្រវត្តិសាស្ត្រ និងភាសាវិទ្យាខ្មែរ។ រួមគ្នាលើកស្ទួយសិល្បៈ និងអត្តសញ្ញាណជាតិក្នុងយុគសម័យឌីជីថល។" 
+                   data-en="Digital Content Creator, Songwriter, and Researcher of Khmer Culture & Linguistics. Bridging Cambodian heritage, music, and contemporary storytelling in the digital era.">
+                    អ្នកបង្កើតមាតិកាឌីជីថល អ្នកនិពន្ធទំនុកចម្រៀង និងជាអ្នកស្រាវជ្រាវវប្បធម៌ ប្រវត្តិសាស្ត្រ និងភាសាវិទ្យាខ្មែរ។ រួមគ្នាលើកស្ទួយសិល្បៈ និងអត្តសញ្ញាណជាតិក្នុងយុគសម័យឌីជីថល។
+                </p>
+
+                <!-- Primary CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#pillars" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian font-semibold text-sm sm:text-base shadow-lg shadow-gold/20 hover:shadow-gold/35 hover:scale-[1.02] transition flex items-center justify-center gap-2">
+                        <span data-km="មើលស្នាដៃ" data-en="Explore Work">មើលស្នាដៃ</span>
+                        <i class="fa-solid fa-arrow-down text-xs"></i>
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-xl glass-card text-offwhite font-medium text-sm sm:text-base hover:text-gold flex items-center justify-center gap-2">
+                        <span data-km="ទំនាក់ទំនង" data-en="Get in Touch">ទំនាក់ទំនង</span>
+                        <i class="fa-regular fa-paper-plane text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Social Channels / Connect Hub (Moved to Top) -->
+        <section id="social" class="py-20 px-5 sm:px-8 border-t border-white/5">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-gold text-xs uppercase tracking-widest font-semibold block mb-2" data-km="បណ្តាញសង្គម" data-en="Connect Hub">បណ្តាញសង្គម</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-offwhite mb-3" data-km="តាមដានស្នាដៃថ្មីៗ" data-en="Follow the Journey">តាមដានស្នាដៃថ្មីៗ</h2>
+                    <p class="text-sm sm:text-base text-offwhite/65" data-km="ចូលរួមទស្សនា និងគាំទ្រតាមរយៈបណ្តាញសង្គមផ្លូវការខាងក្រោម" data-en="Watch, listen, and connect across official social channels">
+                        ចូលរួមទស្សនា និងគាំទ្រតាមរយៈបណ្តាញសង្គមផ្លូវការខាងក្រោម
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <!-- YouTube Profile Card -->
+                    <div class="glass-card rounded-2xl overflow-hidden text-center group flex flex-col">
+                        <!-- Prominent Uploaded Screenshot Preview (Click to Zoom in Lightbox) -->
+                        <div onclick="openLightbox('GEM_PHOTO_ADF4469E-5C30-411F-854B-6CCCB38E2497_L0_001_recent_photo_28336091-5B22-4D89-A0E3-B9D39DCF460B.jpg', 'YouTube: លួន ច័ន្ទល័ក្ខណ៍ (@លួន-ច័ន្ទល័ក្ខណ៍) • 2.5K subscribers')" 
+                             class="relative aspect-[16/10] w-full overflow-hidden bg-charcoal cursor-pointer border-b border-white/10">
+                            <img src="GEM_PHOTO_ADF4469E-5C30-411F-854B-6CCCB38E2497_L0_001_recent_photo_28336091-5B22-4D89-A0E3-B9D39DCF460B.jpg" 
+                                 onerror="this.src='https://placehold.co/800x500/161920/f3d982?text=YouTube+Profile'"
+                                 alt="YouTube Profile លួន ច័ន្ទល័ក្ខណ៍" 
+                                 class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-red-600/90 text-white text-[10px] font-semibold tracking-wide uppercase backdrop-blur-sm shadow-md">
+                                <i class="fa-brands fa-youtube mr-1"></i>YouTube
+                            </span>
+                            <div class="absolute inset-0 bg-obsidian/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span class="w-10 h-10 rounded-full bg-obsidian/80 border border-gold/50 text-gold flex items-center justify-center text-sm shadow-lg">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow items-center">
+                            <h3 class="font-bold text-offwhite text-base flex items-center gap-1.5 mb-0.5">
+                                <span>លួន ច័ន្ទល័ក្ខណ៍</span>
+                                <i class="fa-solid fa-circle-check text-red-500 text-xs" title="Official Channel"></i>
+                            </h3>
+                            <p class="text-xs text-gold-light font-medium mb-2">@លួន-ច័ន្ទល័ក្ខណ៍</p>
+                            <!-- Real Stats Badge -->
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-[11px] font-semibold text-red-200 mb-3">
+                                <i class="fa-solid fa-users text-[10px]"></i>
+                                <span>2.5K subscribers</span>
+                            </div>
+                            <p class="text-xs text-offwhite/65 leading-relaxed mb-5 flex-grow" data-km="LUN CHANLEAK • KHMER EDUCATION វីដេអូអប់រំ និងវប្បធម៌ខ្មែរ។" data-en="LUN CHANLEAK • KHMER EDUCATION, songs & cultural videos.">
+                                LUN CHANLEAK • KHMER EDUCATION វីដេអូអប់រំ និងវប្បធម៌ខ្មែរ។
+                            </p>
+                            <a href="https://www.youtube.com/@%E1%9E%9B%E1%9E%BD%E1%9E%93-%E1%9E%85%E1%9F%90%E1%9E%93%E1%9F%92%E1%9E%91%E1%9E%9B%E1%9F%90%E1%9E%80%E1%9F%92%E1%9E%81%E1%9E%8E%E1%9F%8D" target="_blank" rel="noopener noreferrer" 
+                               class="w-full py-2.5 rounded-xl bg-red-600/20 border border-red-500/40 text-red-300 hover:bg-red-600 hover:text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                                <span data-km="Subscribe លើ YouTube" data-en="Subscribe on YouTube">Subscribe on YouTube</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- TikTok Profile Card -->
+                    <div class="glass-card rounded-2xl overflow-hidden text-center group flex flex-col">
+                        <!-- Prominent Uploaded Screenshot Preview (Click to Zoom in Lightbox) -->
+                        <div onclick="openLightbox('GEM_PHOTO_4547FC08-A595-4F33-9101-68C7AC4D1C7C_L0_001_recent_photo_109AF7FB-233F-44C4-8015-BB2B7449EB08.jpg', 'TikTok: LC | Chanleak (@chanleak25) • 4,090 Followers • 48.3K Likes')" 
+                             class="relative aspect-[16/10] w-full overflow-hidden bg-charcoal cursor-pointer border-b border-white/10">
+                            <img src="GEM_PHOTO_4547FC08-A595-4F33-9101-68C7AC4D1C7C_L0_001_recent_photo_109AF7FB-233F-44C4-8015-BB2B7449EB08.jpg" 
+                                 onerror="this.src='https://placehold.co/800x500/161920/25f4ee?text=TikTok+Profile'"
+                                 alt="TikTok Profile LC | Chanleak" 
+                                 class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-black/80 border border-white/20 text-white text-[10px] font-semibold tracking-wide uppercase backdrop-blur-sm shadow-md">
+                                <i class="fa-brands fa-tiktok mr-1"></i>TikTok
+                            </span>
+                            <div class="absolute inset-0 bg-obsidian/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span class="w-10 h-10 rounded-full bg-obsidian/80 border border-gold/50 text-gold flex items-center justify-center text-sm shadow-lg">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow items-center">
+                            <h3 class="font-bold text-offwhite text-base flex items-center gap-1.5 mb-0.5">
+                                <span>LC | Chanleak</span>
+                                <i class="fa-solid fa-circle-check text-cyan-400 text-xs" title="Official Account"></i>
+                            </h3>
+                            <p class="text-xs text-gold-light font-medium mb-2">@chanleak25</p>
+                            <!-- Real Stats Badge -->
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[11px] font-semibold text-cyan-200 mb-3">
+                                <span>4,090 Followers</span>
+                                <span class="opacity-40">•</span>
+                                <span>48.3K Likes</span>
+                            </div>
+                            <p class="text-xs text-offwhite/65 leading-relaxed mb-5 flex-grow" data-km="វីដេអូខ្លីៗ កំប្លែង និងគំនិតអប់រំប្រចាំថ្ងៃ។" data-en="Short-form clips, comedy & daily creative insights.">
+                                វីដេអូខ្លីៗ កំប្លែង និងគំនិតអប់រំប្រចាំថ្ងៃ។
+                            </p>
+                            <a href="https://www.tiktok.com/@chanleak25" target="_blank" rel="noopener noreferrer" 
+                               class="w-full py-2.5 rounded-xl bg-white/10 border border-white/25 text-offwhite hover:bg-white hover:text-obsidian text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                                <span data-km="Follow លើ TikTok" data-en="Follow on TikTok">Follow on TikTok</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Facebook Page Profile Card -->
+                    <div class="glass-card rounded-2xl overflow-hidden text-center group flex flex-col">
+                        <!-- Prominent Uploaded Screenshot Preview (Click to Zoom in Lightbox) -->
+                        <div onclick="openLightbox('GEM_PHOTO_7FB6077F-DBEA-43DA-A6C1-9146BC83F54E_L0_001_recent_photo_F6F4A52A-31C3-43CE-A3C9-923E93E3F5B4.jpg', 'Facebook Page: Lun chanleak (Digital creator) • 3.9K followers • 138 following')" 
+                             class="relative aspect-[16/10] w-full overflow-hidden bg-charcoal cursor-pointer border-b border-white/10">
+                            <img src="GEM_PHOTO_7FB6077F-DBEA-43DA-A6C1-9146BC83F54E_L0_001_recent_photo_F6F4A52A-31C3-43CE-A3C9-923E93E3F5B4.jpg" 
+                                 onerror="this.src='https://placehold.co/800x500/161920/60a5fa?text=Facebook+Page'"
+                                 alt="Facebook Page Lun chanleak" 
+                                 class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-blue-600/90 text-white text-[10px] font-semibold tracking-wide uppercase backdrop-blur-sm shadow-md">
+                                <i class="fa-brands fa-facebook-f mr-1"></i>Page
+                            </span>
+                            <div class="absolute inset-0 bg-obsidian/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span class="w-10 h-10 rounded-full bg-obsidian/80 border border-gold/50 text-gold flex items-center justify-center text-sm shadow-lg">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow items-center">
+                            <h3 class="font-bold text-offwhite text-base flex items-center gap-1.5 mb-0.5">
+                                <span>Lun chanleak</span>
+                                <i class="fa-solid fa-circle-check text-blue-500 text-xs" title="Official Page"></i>
+                            </h3>
+                            <p class="text-xs text-gold-light font-medium mb-2">Digital creator</p>
+                            <!-- Real Stats Badge -->
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-[11px] font-semibold text-blue-200 mb-3">
+                                <span>3.9K followers</span>
+                                <span class="opacity-40">•</span>
+                                <span>138 following</span>
+                            </div>
+                            <p class="text-xs text-offwhite/65 leading-relaxed mb-5 flex-grow" data-km="អត្ថបទស្រាវជ្រាវ រឿងរ៉ាវសង្គម និងព័ត៌មានថ្មីៗ។" data-en="Research articles, social stories & latest updates.">
+                                អត្ថបទស្រាវជ្រាវ រឿងរ៉ាវសង្គម និងព័ត៌មានថ្មីៗ។
+                            </p>
+                            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" 
+                               class="w-full py-2.5 rounded-xl bg-blue-600/20 border border-blue-500/40 text-blue-300 hover:bg-blue-600 hover:text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                                <span data-km="Follow ទំព័រ" data-en="Follow Page">Follow Page</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Featured Pillars / Content Categories -->
+        <section id="pillars" class="py-20 px-5 sm:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-gold text-xs uppercase tracking-widest font-semibold block mb-2" data-km="ផ្នែកសំខាន់ៗ" data-en="Featured Pillars">ផ្នែកសំខាន់ៗ</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-offwhite mb-4" data-km="វិស័យស្នាដៃ និងមាតិកា" data-en="Creative & Research Domains">វិស័យស្នាដៃ និងមាតិកា</h2>
+                    <div class="khmer-divider">
+                        <span class="text-gold text-[10px] rotate-45 inline-block"><i class="fa-solid fa-diamond"></i></span>
+                    </div>
+                </div>
+
+                <!-- 3 Pillars Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Card 1: Digital Content -->
+                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col h-full group">
+                        <div class="relative h-52 w-full overflow-hidden bg-charcoal">
+                            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Digital content creation camera and studio desk" 
+                                 onerror="this.src='https://placehold.co/800x500/161920/d4af37?text=Digital+Content'"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-transparent"></div>
+                            <div class="absolute bottom-3 left-5 w-11 h-11 rounded-xl bg-obsidian/80 backdrop-blur-md border border-gold/40 flex items-center justify-center text-gold text-lg shadow-lg">
+                                <i class="fa-solid fa-film"></i>
+                            </div>
+                        </div>
+                        <div class="p-7 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-offwhite mb-3" data-km="មាតិកាឌីជីថល" data-en="Digital Content">មាតិកាឌីជីថល</h3>
+                            <p class="text-sm text-offwhite/70 leading-relaxed flex-grow" 
+                               data-km="ផលិតវីដេអូខ្លីៗ កំប្លែង សាច់រឿងអប់រំគ្រួសារ និងការចែករំលែកទស្សនៈសង្គម-វប្បធម៌នៅលើ YouTube Shorts, Facebook Reels និង TikTok។"
+                               data-en="Short-form videos, comedy, family drama scripts, and cultural commentary tailored for YouTube Shorts, Facebook Reels, and TikTok.">
+                                ផលិតវីដេអូខ្លីៗ កំប្លែង សាច់រឿងអប់រំគ្រួសារ និងការចែករំលែកទស្សនៈសង្គម-វប្បធម៌នៅលើ YouTube Shorts, Facebook Reels និង TikTok។
+                            </p>
+                            <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap gap-2">
+                                <span class="text-[11px] px-2.5 py-1 rounded-full bg-white/5 text-offwhite/70">Shorts</span>
+                                <span class="text-[11px] px-2.5 py-1 rounded-full bg-white/5 text-offwhite/70">Reels</span>
+                                <span class="text-[11px] px-2.5 py-1 rounded-full bg-white/5 text-offwhite/70">TikTok</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Music & Poetry -->
+                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col h-full group">
+                        <div class="relative h-52 w-full overflow-hidden bg-charcoal">
+                            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Atmospheric music studio and warm lighting" 
+                                 onerror="this.src='https://placehold.co/800x500/161920/d4af37?text=Music+%26+Poetry'"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-transparent"></div>
+                            <div class="absolute bottom-3 left-5 w-11 h-11 rounded-xl bg-obsidian/80 backdrop-blur-md border border-gold/40 flex items-center justify-center text-gold text-lg shadow-lg">
+                                <i class="fa-solid fa-music"></i>
+                            </div>
+                        </div>
+                        <div class="p-7 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-offwhite mb-3" data-km="និពន្ធបទចម្រៀង & កំណាព្យ" data-en="Music & Poetry">និពន្ធបទចម្រៀង & កំណាព្យ</h3>
+                            <p class="text-sm text-offwhite/70 leading-relaxed flex-grow" 
+                               data-km="តែងនិពន្ធទំនុកចម្រៀង និងកំណាព្យខ្មែរចម្រុះទម្រង់ ចាប់ពីបទមនោសញ្ចេតនា Acoustic Ballads, Pop, Battle Rap, Trap រហូតដល់បទបែបភាពយន្ត។"
+                               data-en="Original lyrics and Khmer poetry across acoustic ballads, pop, battle rap, trap, and cinematic anthems crafted with rhythmic precision.">
+                                តែងនិពន្ធទំនុកចម្រៀង និងកំណាព្យខ្មែរចម្រុះទម្រង់ ចាប់ពីបទមនោសញ្ចេតនា Acoustic Ballads, Pop, Battle Rap, Trap រហូតដល់បទបែបភាពយន្ត។
+                            </p>
+                            <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap gap-2">
+                                <span class="text-[11px] px-2.5 py-1 rounded-full bg-white/5 text-offwhite/70">Songwriting</span>
+                                <span class="text-[11px] px-2.5 py-1 rounded-full bg-white/5 text-offwhite/70">Rap & Trap</span>
+                                <span class="text-[11px] px-2.5 py-1 rounded-full bg-white/5 text-offwhite/70">Ballads</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Culture & History -->
+                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col h-full group">
+                        <div class="relative h-52 w-full overflow-hidden bg-charcoal">
+                            <img src="https://images.unsplash.com/photo-1600100397608-f010f423b971?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Traditional Cambodian Angkor temple carvings" 
+                                 onerror="this.src='https://placehold.co/800x500/161920/d4af37?text=Khmer+Heritage'"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-transparent"></div>
+                            <div class="absolute bottom-3 left-5 w-11 h-11 rounded-xl bg-obsidian/80 backdrop-blur-md border border-gold/40 flex items-center justify-center text-gold text-lg shadow-lg">
+                                <i class="fa-solid fa-landmark"></i>
+                            </div>
+                        </div>
+                        <div class="p-7 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-offwhite mb-3" data-km="វប្បធម៌ & ប្រវត្តិសាស្ត្រ" data-en="Culture & History">វប្បធម៌ & ប្រវត្តិសាស្ត្រ</h3>
+                            <p class="text-sm text-offwhite/70 leading-relaxed flex-grow" 
+                               data-km="ស្រាវជ្រាវ និងផ្សព្វផ្សាយពីប្រវត្តិសាស្ត្រសម័យអង្គរ សម្លៀកបំពាក់ប្រពៃណីខ្មែរ និងនិរុត្តិសាស្ត្រនៃពាក្យខ្មែរដើម្បីថែរក្សាអត្តសញ្ញាណជាតិ។"
+                               data-en="Exploring Angkorian history, traditional Khmer attire, and Khmer etymology to preserve and celebrate Cambodian linguistic heritage.">
+                                ស្រាវជ្រាវ និងផ្សព្វផ្សាយពីប្រវត្តិសាស្ត្រសម័យអង្គរ សម្លៀកបំពាក់ប្រពៃណីខ្មែរ និងនិរុត្តិសាស្ត្រនៃពាក្យខ្មែរដើម្បីថែរក្សាអត្តសញ្ញាណជាតិ។
+                            </p>
+                            <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap gap-2">
+                                <span class="text-[11px] px-2.5 py-1 rounded-full bg-white/5 text-offwhite/70">Angkor</span>
+                                <span class="text-[11px] px-2.5 py-1 rounded-full bg-white/5 text-offwhite/70">Linguistics</span>
+                                <span class="text-[11px] px-2.5 py-1 rounded-full bg-white/5 text-offwhite/70">Heritage</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Visual Showcase / Gallery Section -->
+        <section id="gallery" class="py-20 px-5 sm:px-8 border-t border-white/5">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-gold text-xs uppercase tracking-widest font-semibold block mb-2" data-km="កម្រងរូបភាព" data-en="Visual Showcase">កម្រងរូបភាព</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-offwhite mb-3" data-km="ស្នាដៃ និងរូបភាព" data-en="Moments & Aesthetics">ស្នាដៃ និងរូបភាព</h2>
+                    <div class="khmer-divider mb-4">
+                        <span class="text-gold text-[10px] rotate-45 inline-block"><i class="fa-solid fa-diamond"></i></span>
+                    </div>
+                    <p class="text-sm sm:text-base text-offwhite/65" data-km="ចុចលើរូបភាពណាមួយដើម្បីទស្សនាទំហំធំ" data-en="Click any image to view in full resolution">
+                        ចុចលើរូបភាពណាមួយដើម្បីទស្សនាទំហំធំ
+                    </p>
+                </div>
+
+                <!-- Responsive 6-Image Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Gallery Item 1 -->
+                    <div onclick="openLightbox('https://images.unsplash.com/photo-1540611025311-01df3cef54b5?auto=format&fit=crop&w=1400&q=85', 'ប្រាសាទអង្គរវត្ត | Angkor Wat Sunrise')" 
+                         class="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-charcoal border border-white/10 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1540611025311-01df3cef54b5?auto=format&fit=crop&w=800&q=80" 
+                             alt="Angkor Wat Sunrise" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                            <span class="text-gold text-xs uppercase tracking-wider font-medium" data-km="វប្បធម៌ខ្មែរ" data-en="Khmer Heritage">វប្បធម៌ខ្មែរ</span>
+                            <h4 class="text-offwhite font-semibold text-base" data-km="ប្រាសាទអង្គរវត្តនាពេលព្រឹក" data-en="Angkor Wat Sunrise">ប្រាសាទអង្គរវត្តនាពេលព្រឹក</h4>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 2 -->
+                    <div onclick="openLightbox('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1400&q=85', 'បន្ទប់ថតសំឡេង | Audio Studio')" 
+                         class="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-charcoal border border-white/10 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80" 
+                             alt="Music production studio" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                            <span class="text-gold text-xs uppercase tracking-wider font-medium" data-km="ផលិតកម្មតន្ត្រី" data-en="Music Production">ផលិតកម្មតន្ត្រី</span>
+                            <h4 class="text-offwhite font-semibold text-base" data-km="បន្ទប់ថតសំឡេង និងនិពន្ធ" data-en="Audio Studio Session">បន្ទប់ថតសំឡេង និងនិពន្ធ</h4>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 3 -->
+                    <div onclick="openLightbox('https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=1400&q=85', 'ហ្គីតា និងកំណាព្យ | Acoustic & Lyrics')" 
+                         class="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-charcoal border border-white/10 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=800&q=80" 
+                             alt="Acoustic guitar songwriting" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                            <span class="text-gold text-xs uppercase tracking-wider font-medium" data-km="ទំនុកចម្រៀង" data-en="Songwriting">ទំនុកចម្រៀង</span>
+                            <h4 class="text-offwhite font-semibold text-base" data-km="ហ្គីតា និងមនោសញ្ចេតនា" data-en="Acoustic Ballads">ហ្គីតា និងមនោសញ្ចេតនា</h4>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 4 -->
+                    <div onclick="openLightbox('https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1400&q=85', 'កាត់តវីដេអូ | Creative Editing Desk')" 
+                         class="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-charcoal border border-white/10 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80" 
+                             alt="Video editing creative desk" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                            <span class="text-gold text-xs uppercase tracking-wider font-medium" data-km="មាតិកាឌីជីថល" data-en="Digital Media">មាតិកាឌីជីថល</span>
+                            <h4 class="text-offwhite font-semibold text-base" data-km="តុការងារកាត់តវីដេអូ" data-en="Creative Editing Desk">តុការងារកាត់តវីដេអូ</h4>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 5 -->
+                    <div onclick="openLightbox('https://images.unsplash.com/photo-1600100397608-f010f423b971?auto=format&fit=crop&w=1400&q=85', 'ចម្លាក់បុរាណខ្មែរ | Ancient Khmer Art')" 
+                         class="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-charcoal border border-white/10 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1600100397608-f010f423b971?auto=format&fit=crop&w=800&q=80" 
+                             alt="Ancient temple architecture Cambodia" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                            <span class="text-gold text-xs uppercase tracking-wider font-medium" data-km="ប្រវត្តិសាស្ត្រ" data-en="History">ប្រវត្តិសាស្ត្រ</span>
+                            <h4 class="text-offwhite font-semibold text-base" data-km="ចម្លាក់ និងស្ថាបត្យកម្មខ្មែរ" data-en="Ancient Khmer Carvings">ចម្លាក់ និងស្ថាបត្យកម្មខ្មែរ</h4>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 6 -->
+                    <div onclick="openLightbox('https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85', 'ការនិពន្ធ និងស្រាវជ្រាវ | Classic Writing')" 
+                         class="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-charcoal border border-white/10 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80" 
+                             alt="Open notebook and pen for songwriting" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                            <span class="text-gold text-xs uppercase tracking-wider font-medium" data-km="ភាសាវិទ្យា" data-en="Linguistics">ភាសាវិទ្យា</span>
+                            <h4 class="text-offwhite font-semibold text-base" data-km="ការតែងនិពន្ធ និងស្រាវជ្រាវ" data-en="Script & Lyric Writing">ការតែងនិពន្ធ និងស្រាវជ្រាវ</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contact Form Section -->
+        <section id="contact" class="py-20 px-5 sm:px-8 border-t border-white/5">
+            <div class="max-w-2xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="text-gold text-xs uppercase tracking-widest font-semibold block mb-2" data-km="ទំនាក់ទំនង" data-en="Contact">ទំនាក់ទំនង</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-offwhite mb-3" data-km="ផ្ញើសារមកកាន់ខ្ញុំ" data-en="Send a Message">ផ្ញើសារមកកាន់ខ្ញុំ</h2>
+                    <p class="text-sm sm:text-base text-offwhite/65" data-km="សម្រាប់កិច្ចសហការការងារ ការនិពន្ធ ឬសំណួរផ្សេងៗ សូមបំពេញទម្រង់ខាងក្រោម។" data-en="For collaborations, songwriting inquiries, or general questions, reach out below.">
+                        សម្រាប់កិច្ចសហការការងារ ការនិពន្ធ ឬសំណួរផ្សេងៗ សូមបំពេញទម្រង់ខាងក្រោម។
+                    </p>
+                </div>
+
+                <form id="contactForm" onsubmit="handleContactSubmit(event)" class="glass-card rounded-3xl p-6 sm:p-10 space-y-5">
+                    <div>
+                        <label for="name" class="block text-xs font-medium text-offwhite/80 mb-2" data-km="ឈ្មោះរបស់អ្នក" data-en="Your Name">ឈ្មោះរបស់អ្នក</label>
+                        <input type="text" id="name" required 
+                               placeholder="ឧទាហរណ៍៖ សុខ វិបុល" 
+                               class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-offwhite placeholder:text-offwhite/30 text-sm focus:outline-none focus:border-gold transition">
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-xs font-medium text-offwhite/80 mb-2" data-km="អ៊ីមែល (Email)" data-en="Email Address">អ៊ីមែល (Email)</label>
+                        <input type="email" id="email" required 
+                               placeholder="name@example.com" 
+                               class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-offwhite placeholder:text-offwhite/30 text-sm focus:outline-none focus:border-gold transition">
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-xs font-medium text-offwhite/80 mb-2" data-km="សាររបស់អ្នក" data-en="Message">សាររបស់អ្នក</label>
+                        <textarea id="message" rows="4" required 
+                                  placeholder="សរសេរសាររបស់អ្នកនៅទីនេះ..." 
+                                  class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-offwhite placeholder:text-offwhite/30 text-sm focus:outline-none focus:border-gold transition resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian font-semibold text-sm sm:text-base hover:shadow-lg hover:shadow-gold/25 hover:scale-[1.01] transition flex items-center justify-center gap-2">
+                        <span data-km="ផ្ញើសារ" data-en="Send Message">ផ្ញើសារ</span>
+                        <i class="fa-regular fa-paper-plane text-xs"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/5 bg-charcoal/40 py-10 px-5 sm:px-8 text-center">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="font-serif font-semibold tracking-wider text-sm text-offwhite/80">
+                LUN CHANLEAK<span class="text-gold">.COM</span>
+            </div>
+            <p class="text-xs text-offwhite/50" data-km="© 2026 លួន ច័ន្ទល័ក្ខណ៍. រក្សាសិទ្ធិគ្រប់យ៉ាង។" data-en="© 2026 Lun Chanleak. All rights reserved.">
+                © 2026 លួន ច័ន្ទល័ក្ខណ៍. រក្សាសិទ្ធិគ្រប់យ៉ាង។
+            </p>
+            <div class="flex items-center gap-4 text-offwhite/60 text-sm">
+                <a href="#social" class="hover:text-gold transition" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#social" class="hover:text-gold transition" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="#social" class="hover:text-gold transition" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-[100] bg-obsidian/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 opacity-0 pointer-events-none">
+        <button onclick="closeLightbox()" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 border border-white/20 text-offwhite hover:text-gold hover:border-gold/50 transition flex items-center justify-center text-lg" aria-label="Close Lightbox">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div onclick="event.stopPropagation()" class="max-w-5xl w-full flex flex-col items-center">
+            <img id="lightboxImg" src="" alt="Full View" class="max-h-[80vh] w-auto rounded-2xl border border-white/15 shadow-2xl transform scale-95 object-contain">
+            <p id="lightboxCaption" class="mt-4 text-sm sm:text-base text-gold-light font-medium text-center"></p>
+        </div>
+    </div>
+
+    <!-- Confirmation Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none">
+        <div class="glass-card rounded-2xl px-5 py-4 border border-gold/40 bg-charcoal/95 shadow-2xl flex items-center gap-3.5 max-w-sm">
+            <div class="w-9 h-9 rounded-full bg-gold/20 flex items-center justify-center text-gold shrink-0">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <h4 class="text-sm font-semibold text-offwhite" id="toastTitle">សារត្រូវបានផ្ញើដោយជោគជ័យ!</h4>
+                <p class="text-xs text-offwhite/70" id="toastDesc">សូមអរគុណសម្រាប់ការទាក់ទងមកកាន់ លួន ច័ន្ទល័ក្ខណ៍។</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        let currentLang = 'km';
+
+        // Toggle between Khmer and English
+        function toggleLanguage() {
+            currentLang = currentLang === 'km' ? 'en' : 'km';
+            document.documentElement.lang = currentLang;
+            document.getElementById('langLabel').textContent = currentLang === 'km' ? 'EN' : 'ខ្មែរ';
+
+            // Update all elements with data-km and data-en attributes
+            const translatableElements = document.querySelectorAll('[data-km][data-en]');
+            translatableElements.forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+
+            // Update form placeholders
+            const nameInput = document.getElementById('name');
+            const messageInput = document.getElementById('message');
+            if (currentLang === 'en') {
+                nameInput.placeholder = 'e.g., Sok Vibol';
+                messageInput.placeholder = 'Write your message here...';
+            } else {
+                nameInput.placeholder = 'ឧទាហរណ៍៖ សុខ វិបុល';
+                messageInput.placeholder = 'សរសេរសាររបស់អ្នកនៅទីនេះ...';
+            }
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.add('hidden');
+        }
+
+        // Handle Contact Form Submission with Toast Notification
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('contactForm');
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastDesc = document.getElementById('toastDesc');
+
+            if (currentLang === 'en') {
+                toastTitle.textContent = 'Message Sent Successfully!';
+                toastDesc.textContent = 'Thank you for reaching out to Lun Chanleak.';
+            } else {
+                toastTitle.textContent = 'សារត្រូវបានផ្ញើដោយជោគជ័យ!';
+                toastDesc.textContent = 'សូមអរគុណសម្រាប់ការទាក់ទងមកកាន់ លួន ច័ន្ទល័ក្ខណ៍។';
+            }
+
+            // Show toast
+            toast.classList.add('show');
+
+            // Reset form
+            form.reset();
+
+            // Auto-hide toast after 4.5 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4500);
+        }
+
+        // Lightbox Controls
+        function openLightbox(src, caption) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightboxImg');
+            const captionEl = document.getElementById('lightboxCaption');
+
+            img.src = src;
+            captionEl.textContent = caption;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close Lightbox on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Scroll-aware Navbar & Active Section Highlighting
+        const headerEl = document.querySelector('header');
+        const navLinks = document.querySelectorAll('header nav a[href^="#"]');
+        const sections = Array.from(navLinks).map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                headerEl.classList.add('scrolled');
+            } else {
+                headerEl.classList.remove('scrolled');
+            }
+
+            let currentSectionId = 'home';
+            const scrollPos = window.scrollY + 140;
+            sections.forEach(sec => {
+                if (scrollPos >= sec.offsetTop) {
+                    currentSectionId = sec.id;
+                }
+            });
+
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('active-link');
+                } else {
+                    link.classList.remove('active-link');
+                }
+            });
+        }, { passive: true });
+
+        // Dynamic Cross-Platform PWA Manifest (iOS, Android, Windows, Chrome/Edge)
+        (function setupPWAManifest() {
+            const manifest = {
+                name: "LUN CHANLEAK.COM | លួន ច័ន្ទល័ក្ខណ៍",
+                short_name: "Lun Chanleak",
+                description: "Official Portfolio & Creator Hub of Lun Chanleak",
+                start_url: window.location.href,
+                display: "standalone",
+                background_color: "#0f1115",
+                theme_color: "#d4af37",
+                icons: [
+                    { src: "https://placehold.co/192x192/0f1115/d4af37?text=LC", sizes: "192x192", type: "image/png" },
+                    { src: "https://placehold.co/512x512/0f1115/d4af37?text=LC", sizes: "512x512", type: "image/png" }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            const manifestURL = URL.createObjectURL(blob);
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = manifestURL;
+            document.head.appendChild(link);
+        })();
+
+        // Install Prompt Handler for Android & Windows/Desktop Browsers
+        let deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const installBtn = document.getElementById('installAppBtn');
+            if (installBtn) {
+                installBtn.classList.remove('hidden');
+                installBtn.classList.add('flex');
+            }
+        });
+
+        async function installPWA() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            const installBtn = document.getElementById('installAppBtn');
+            if (installBtn) {
+                installBtn.classList.add('hidden');
+                installBtn.classList.remove('flex');
+            }
+        }
+    </script>
+</body>
+</html>
